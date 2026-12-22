@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Offline StackLab</title>
+<style>
+:root{color-scheme:dark;--bg:#181a1f;--panel:#202227;--panel2:#25272d;--line:#30333a;--text:#d5d7dc;--muted:#9297a1;--blue:#3478e5;--bright:#58a6ff;--green:#73c991}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:13px/1.45 Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer}button:hover{background:#ffffff12}
+.app{height:100%;display:grid;grid-template-rows:38px 36px minmax(0,1fr) 22px}
+.topbar{display:flex;align-items:center;gap:12px;padding:0 12px;background:#1e2025;border-bottom:1px solid #131418}
+.brand{font-weight:650;letter-spacing:.2px;color:#f2f3f5;white-space:nowrap}.bolt{color:#58a6ff;font-size:19px;margin-right:4px}.project-name{margin-left:auto;color:#b9bdc6}.saved{color:var(--muted);font-size:11px}
+.toolbar{display:flex;align-items:center;gap:8px;padding:0 12px;background:#25272c;border-bottom:1px solid #17181b}.branch{color:#c4c7ce}.spacer{flex:1}
+.toolbtn{border-radius:4px;padding:5px 9px;color:#c5c8cf}.run{background:#2469d8;color:white;font-weight:600}.run:hover{background:#3079eb}.share{border:1px solid #454851;border-radius:4px}
+.workspace{min-height:0;display:grid;grid-template-columns:42px 270px minmax(280px,1fr) minmax(300px,30%);background:var(--bg)}
+.activity{background:#1f2126;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:12px}.activity button{font-size:19px;width:40px;height:40px;color:#9da3ad}.activity button.active{color:#e1e4eb;border-left:2px solid var(--bright)}
+.explorer{min-width:0;background:#202227;border-right:1px solid var(--line);display:flex;flex-direction:column}.section-title{height:36px;padding:10px 12px;color:#b9bdc5;font-size:11px;font-weight:700;letter-spacing:.5px;display:flex;justify-content:space-between}.project-row{padding:7px 10px;color:#d4d7de;font-weight:600;border-top:1px solid #17191d;display:flex;align-items:center;gap:6px}.tree{overflow:auto;padding:2px 6px 12px;flex:1}.tree-row{height:25px;display:flex;align-items:center;gap:7px;padding:0 7px;border-radius:2px;white-space:nowrap;cursor:pointer;color:#c6c9d0}.tree-row:hover{background:#2a2d34}.tree-row.selected{background:#284e82;color:white}.tree-icon{width:15px;text-align:center;color:#80b5f3}.tree-actions{margin-left:auto;display:flex;gap:2px}.tiny{color:#aeb3bd;padding:2px 4px}
+.editor-area{min-width:0;min-height:0;display:grid;grid-template-rows:35px minmax(0,1fr) 190px;background:#181a1f}.tabs{display:flex;align-items:stretch;background:#202227;border-bottom:1px solid #30333a;overflow:auto}.tab{padding:8px 13px;border-right:1px solid #30333a;color:#aeb3bc;white-space:nowrap;cursor:pointer}.tab.active{background:#181a1f;color:#f0f2f5;border-top:2px solid var(--blue);padding-top:6px}.editor{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr);overflow:hidden}.lines{padding:12px 9px;text-align:right;color:#626873;background:#181a1f;overflow:hidden;user-select:none;font:13px/21px ui-monospace,SFMono-Regular,Consolas,monospace}.code{width:100%;height:100%;resize:none;border:0;outline:0;background:#181a1f;color:#d7dae0;padding:12px 10px;font:13px/21px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:2;overflow:auto}
+.bottom{min-height:0;border-top:1px solid #30333a;display:grid;grid-template-rows:34px minmax(0,1fr);background:#181a1f}.bottom-head{display:flex;align-items:center;gap:18px;padding:0 13px;color:#aeb3bc;font-size:11px;border-bottom:1px solid #282a30}.bottom-head .selected{color:#f0f1f3;border-bottom:1px solid var(--bright);height:100%;display:flex;align-items:center}.terminal{overflow:auto;padding:9px 14px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d1d5dc;white-space:pre-wrap}.term-prompt{color:#6fc5ff}.ok{color:var(--green)}.err{color:#ff8585}
+.preview{min-width:0;min-height:0;border-left:1px solid var(--line);display:grid;grid-template-rows:36px minmax(0,1fr);background:#16171a}.preview-head{display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:#202227}.preview-title{font-size:11px;color:#c4c8d0}.url{margin-left:7px;flex:1;min-width:0;padding:4px 9px;border-radius:14px;background:#181a1f;color:#aeb4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #343740}.preview iframe{border:0;width:100%;height:100%;background:#fff}.status{background:#286bd1;color:#fff;display:flex;align-items:center;padding:0 10px;justify-content:space-between;font-size:11px}.status-left{display:flex;gap:16px;align-items:center}
+.file-input{display:none}.notice{padding:18px;color:var(--muted);font-size:12px}.mobile-nav{display:none}
+@media(max-width:850px){.workspace{grid-template-columns:38px 185px minmax(250px,1fr)}.preview{display:none}.editor-area{grid-column:3}.editor-area{grid-template-rows:35px minmax(0,1fr) 150px}}
+@media(max-width:560px){.workspace{grid-template-columns:34px minmax(0,1fr)}.explorer{display:none}.editor-area{grid-column:2}.topbar{gap:7px}.project-name{display:none}.saved{margin-left:auto}.toolbar{padding:0 6px}.toolbtn{padding:5px 7px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><span class="brand"><span class="bolt">ϟ</span>StackLab <small style="font-weight:400;color:#969ba5">OFFLINE</small></span><span class="project-name">my-offline-project</span><span class="saved" id="saveState">Saved locally</span></header>
+  <nav class="toolbar"><span class="branch">⑂ main</span><span class="spacer"></span><button class="toolbtn" id="importBtn" title="Import project JSON">Import</button><button class="toolbtn" id="exportBtn" title="Export project JSON">Export</button><button class="toolbtn run" id="runBtn">▶ Run</button><button class="toolbtn share" id="helpBtn">About</button></nav>
+  <main class="workspace">
+    <aside class="activity"><button class="active" title="Explorer">▣</button><button title="Search (coming soon)">⌕</button><button title="Source control (local files)">⑂</button><button title="Extensions (offline)">▦</button><span class="spacer"></span><button title="Settings">⚙</button></aside>
+    <aside class="explorer"><div class="section-title"><span>EXPLORER</span><span class="tree-actions"><button class="tiny" id="newFile" title="New file">＋</button><button class="tiny" id="resetBtn" title="Reset starter project">⟳</button></span></div><div class="project-row">⌄ &nbsp;MY-OFFLINE-PROJECT</div><div class="tree" id="fileTree"></div></aside>
+    <section class="editor-area"><div class="tabs" id="tabs"></div><div class="editor"><div class="lines" id="lineNumbers">1</div><textarea class="code" id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea></div><section class="bottom"><div class="bottom-head"><span>PROBLEMS</span><span>OUTPUT</span><span class="selected">TERMINAL</span><span class="spacer"></span><button id="clearOutput" title="Clear terminal">⌫</button></div><div class="terminal" id="terminal"><span class="term-prompt">~/my-offline-project</span> &nbsp;main<br>Ready. Edit files and select <b>Run</b> to refresh the preview.</div></section></section>
+    <section class="preview"><div class="preview-head"><span class="preview-title">◉ &nbsp;Preview</span><span class="url">offline://my-offline-project/</span><button class="toolbtn" id="refreshBtn" title="Reload preview">⟳</button></div><iframe id="previewFrame" title="Live preview" sandbox="allow-scripts allow-forms"></iframe></section>
+  </main>
+  <footer class="status"><div class="status-left"><span>⑂ main</span><span>● 0 &nbsp;⚠ 0</span><span id="statusMsg">Offline workspace</span></div><span id="langLabel">HTML</span></footer>
+</div>
+<input class="file-input" id="filePicker" type="file" accept=".json,application/json">
+<script>
+(() => {
+  "use strict";
+  const starter = {
+    "index.html": `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My offline app</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="card">
+    <div class="spark">✦</div>
+    <p class="eyebrow">YOUR OFFLINE WORKSPACE</p>
+    <h1>Hello, <span>StackLab</span></h1>
+    <p>Edit <code>index.html</code>, <code>styles.css</code>, or <code>app.ts</code>, then press Run.</p>
+    <button id="hello">Try the app</button>
+    <p id="message" aria-live="polite"></p>
+  </main>
+  <script src="./app.ts"><\/script>
+</body>
+</html>`,
+    "styles.css": `* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  background: #10131a; color: #e7eaf0; font: 16px/1.6 system-ui, sans-serif;
+}
+.card { width: min(520px, calc(100% - 32px)); padding: 48px; border: 1px solid #303744; border-radius: 18px; background: #191e27; box-shadow: 0 24px 80px #0006; }
+.spark { color: #76a9ff; font-size: 30px; }
+.eyebrow { color: #8d99aa; font-size: 11px; letter-spacing: .16em; font-weight: 700; }
+h1 { margin: 4px 0 12px; font-size: clamp(32px, 8vw, 48px); letter-spacing: -.04em; }
+h1 span { color: #79aaff; }
+p { color: #aab3c1; }
+code { color: #b6d2ff; }
+button { padding: 11px 18px; border: 0; border-radius: 8px; background: #3478e5; color: white; font-weight: 700; cursor: pointer; }
+button:hover { background: #4a8afa; }
+#message { min-height: 24px; color: #9bd5ae; }`,
+    "app.ts": `// TypeScript (basic): annotations and interfaces are stripped before running.
+interface Greeting {
+  text: string;
+}
+
+const greeting: Greeting = { text: "It works — HTML, CSS, and TypeScript are running together." };
+
+document.querySelector<HTMLButtonElement>("#hello")?.addEventListener("click", () => {
+  const message = document.querySelector<HTMLElement>("#message");
+  if (message) message.textContent = greeting.text;
+});
+`,
+    "package.json": `{
+  "name": "my-offline-project",
+  "private": true,
+  "description": "A browser-native project that runs without npm or network access.",
+  "entry": "index.html",
+  "languages": ["html", "css", "javascript", "typescript"]
+}`
+  };
+  const storeKey = "stacklab-offline-project-v1";
+  let files = starter, active = "index.html", dirtyTimer;
+  const editor = document.getElementById("codeEditor");
+  const tree = document.getElementById("fileTree");
+  const tabs = document.getElementById("tabs");
+  const terminal = document.getElementById("terminal");
+  const frame = document.getElementById("previewFrame");
+  const supported = /\.(html|htm|css|js|mjs|ts|json|txt|md)$/i;
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const icon = name => ({html:"◇",htm:"◇",css:"▤",js:"▣",mjs:"▣",ts:"TS",json:"{}",md:"M↓"})[name.split(".").pop().toLowerCase()] || "·";
+  function persist() {
+    try { localStorage.setItem(storeKey, JSON.stringify(files)); document.getElementById("saveState").textContent = "Saved locally"; }
+    catch (e) { document.getElementById("saveState").textContent = "Local save unavailable"; log("Could not save to local storage: " + e.message, true); }
+  }
+  function log(text, error=false) {
+    const row = document.createElement("div");
+    row.className = error ? "err" : "";
+    row.textContent = text;
+    terminal.appendChild(row);
+    terminal.scrollTop = terminal.scrollHeight;
+  }
+  function render() {
+    tree.innerHTML = "";
+    Object.keys(files).sort((a,b) => a.localeCompare(b)).forEach(name => {
+      const row = document.createElement("div");
+      row.className = "tree-row" + (name === active ? " selected" : "");
+      row.innerHTML = `<span class="tree-icon">${esc(icon(name))}</span><span>${esc(name)}</span>`;
+      row.title = name;
+      row.addEventListener("click", () => openFile(name));
+      tree.appendChild(row);
+    });
+    tabs.innerHTML = "";
+    Object.keys(files).filter(name => name === active || document.querySelector(`[data-tab="${CSS.escape(name)}"]`)).forEach(name => {
+      const tab = document.createElement("div");
+      tab.className = "tab" + (name === active ? " active" : "");
+      tab.dataset.tab = name;
+      tab.textContent = `${icon(name)}  ${name}`;
+      tab.addEventListener("click", () => openFile(name));
+      tabs.appendChild(tab);
+    });
+    document.getElementById("langLabel").textContent = (active.split(".").pop() || "TXT").toUpperCase();
+    document.getElementById("lineNumbers").textContent = Array.from({length:Math.max(1, editor.value.split("\n").length)}, (_,i)=>i+1).join("\n");
+  }
+  function openFile(name) {
+    if (!(name in files)) return;
+    if (active && editor.value !== files[active]) files[active] = editor.value;
+    active = name; editor.value = files[name]; render();
+  }
+  function saveActive() {
+    if (active in files) files[active] = editor.value;
+    persist();
+  }
+  function transpileTS(source) {
+    let s = source;
+    s = s.replace(/^\s*(?:export\s+)?interface\s+\w+(?:\s+extends\s+[\w, ]+)?\s*\{[^}]*\}\s*;?/gm, "");
+    s = s.replace(/^\s*(?:export\s+)?type\s+\w+(?:<[^>]+>)?\s*=\s*[^;\n]+;?\s*$/gm, "");
+    s = s.replace(/^\s*(?:public|private|protected|readonly)\s+/gm, "");
+    s = s.replace(/\b(const|let|var)\s+([A-Za-z_$][\w$]*)\s*:\s*[^=;\n]+(?=\s*=)/g, "$1 $2");
+    s = s.replace(/([.$A-Za-z_$][\w$]*)<\s*[A-Za-z_$][\w$]*(?:<[^<>]*>)?(?:\[\])?\s*>\s*(?=\()/g, "$1");
+    s = s.replace(/<\/?[A-Za-z][^>]*>/g, m => m);
+    s = s.replace(/([,(]\s*[A-Za-z_$][\w$]*\??)\s*:\s*([A-Za-z_$][\w$]*(?:<[^;=(){}]*>)?(?:\[\])?(?:\s*\|\s*[A-Za-z_$][\w$]*)?)/g, "$1");
+    s = s.replace(/\)\s*:\s*([A-Za-z_$][\w$]*(?:<[^;{}]*>)?(?:\[\])?(?:\s*\|\s*[A-Za-z_$][\w$]*)?)\s*(?=[{=])/g, ")");
+    s = s.replace(/\s+as\s+(?:const|[A-Za-z_$][\w$]*(?:<[^;()]*>)?(?:\[\])?)/g, "");
+    s = s.replace(/([A-Za-z_$][\w$]*)\?\s*:/g, "$1:");
+    s = s.replace(/^\s*import\s+type\s+.*?;\s*$/gm, "");
+    return s;
+  }
+  function runProject() {
+    saveActive();
+    terminal.innerHTML = `<span class="term-prompt">~/my-offline-project</span> &nbsp;main<br><span class="ok">▶ Building offline project...</span>`;
+    const html = files["index.html"] || files["index.htm"];
+    if (!html) { log("No index.html or index.htm found in the project.", true); return; }
+    let output = html;
+    const css = files["styles.css"] || "";
+    const allCss = Object.keys(files).filter(n => n.toLowerCase().endsWith(".css")).map(n => files[n]).join("\n");
+    output = output.replace(/<link\b[^>]*href=["']([^"']+\.css)["'][^>]*>/gi, (_, href) => {
+      const name = decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+      return files[name] !== undefined ? "" : "";
+    });
+    const styleText = allCss || css;
+    if (styleText) output = output.replace("</head>", `<style>${styleText.replace(/<\/style/gi,"<\\/style")}</style></head>`);
+    output = output.replace(/<script\b([^>]*)src=["']([^"']+\.(?:js|mjs|ts))["']([^>]*)>\s*<\/script>/gi, (_, before, src, after) => {
+      const name = decodeURIComponent(src.split(/[?#]/)[0].split("/").pop());
+      const code = files[name];
+      if (code === undefined) { log(`Missing script file: ${name}`, true); return ""; }
+      const js = name.toLowerCase().endsWith(".ts") ? transpileTS(code) : code;
+      try { new Function(js); } catch (e) { log(`Compile error in ${name}: ${e.message}`, true); return ""; }
+      return `<script>${js.replace(/<\/script/gi,"<\\/script")}<\/script>`;
+    });
+    output = output.replace(/<script\b([^>]*)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi, (_, b, src) => {
+      const name = decodeURIComponent(src.split(/[?#]/)[0].split("/").pop());
+      return files[name] !== undefined ? `<script>${files[name].replace(/<\/script/gi,"<\\/script")}<\/script>` : "";
+    });
+    const reporter = `<script>(()=>{const send=(kind,msg)=>parent.postMessage({stacklab:true,kind,msg:String(msg)},'*');const old=console.error;console.error=(...a)=>{send('error',a.join(' '));old.apply(console,a)};addEventListener('error',e=>send('error',e.message+' ('+e.lineno+':'+e.colno+')'));addEventListener('unhandledrejection',e=>send('error',e.reason));})();<\/script>`;
+    output = output.includes("</body>") ? output.replace("</body>", reporter + "</body>") : output + reporter;
+    frame.srcdoc = output;
+    log("Preview refreshed. (HTML + CSS + JavaScript + basic TypeScript)", false);
+    document.getElementById("statusMsg").textContent = "Preview running";
+  }
+  window.addEventListener("message", e => {
+    if (e.source === frame.contentWindow && e.data && e.data.stacklab && e.data.kind === "error") log("Preview error: " + e.data.msg, true);
+  });
+  editor.addEventListener("input", () => {
+    document.getElementById("lineNumbers").textContent = Array.from({length:Math.max(1,editor.value.split("\n").length)},(_,i)=>i+1).join("\n");
+    document.getElementById("saveState").textContent = "Unsaved changes";
+    clearTimeout(dirtyTimer); dirtyTimer = setTimeout(saveActive, 500);
+  });
+  editor.addEventListener("scroll", () => { document.getElementById("lineNumbers").scrollTop = editor.scrollTop; });
+  editor.addEventListener("keydown", e => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const start = editor.selectionStart, end = editor.selectionEnd;
+      editor.setRangeText("  ", start, end, "end");
+      editor.dispatchEvent(new Event("input"));
+    } else if (e.key === "s" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveActive(); }
+  });
+  document.getElementById("runBtn").addEventListener("click", runProject);
+  document.getElementById("refreshBtn").addEventListener("click", runProject);
+  document.getElementById("clearOutput").addEventListener("click", () => { terminal.innerHTML = ""; });
+  document.getElementById("newFile").addEventListener("click", () => {
+    const name = prompt("New file name (for example: app.js)");
+    if (!name) return;
+    const clean = name.trim().replace(/^\/+/, "");
+    if (!clean || clean.includes("..") || !supported.test(clean)) { alert("Use a simple filename ending in .html, .css, .js, .ts, .json, .txt, or .md."); return; }
+    if (clean in files) { alert("That file already exists."); return; }
+    files[clean] = ""; saveActive(); openFile(clean); persist();
+  });
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Reset all project files to the starter example?")) return;
+    files = JSON.parse(JSON.stringify(starter)); active = "index.html"; openFile(active); persist(); runProject();
+  });
+  document.getElementById("exportBtn").addEventListener("click", () => {
+    saveActive();
+    const blob = new Blob([JSON.stringify({name:"my-offline-project",files},null,2)], {type:"application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "my-offline-project.json"; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById("importBtn").addEventListener("click", () => document.getElementById("filePicker").click());
+  document.getElementById("filePicker").addEventListener("change", async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed.files || typeof parsed.files !== "object" || Array.isArray(parsed.files) || Object.entries(parsed.files).some(([k,v]) => !supported.test(k) || typeof v !== "string")) throw new Error("Expected a project JSON object with supported filenames and text contents.");
+      files = parsed.files; active = files["index.html"] !== undefined ? "index.html" : Object.keys(files)[0];
+      if (!active) throw new Error("The project contains no files.");
+      editor.value = files[active]; render(); persist(); log("Imported project " + file.name);
+    } catch (err) { alert("Could not import project: " + err.message); }
+    e.target.value = "";
+  });
+  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file, offline editor. It runs browser-native HTML, CSS, and JavaScript, with a small built-in TypeScript annotation stripper. It does not include Node.js, npm, external packages, or full TypeScript compilation. Use Export/Import to move a project as JSON."));
+  try {
+    const saved = JSON.parse(localStorage.getItem(storeKey));
+    if (saved && typeof saved === "object" && !Array.isArray(saved) && Object.entries(saved).every(([k,v]) => supported.test(k) && typeof v === "string") && Object.keys(saved).length) files = saved;
+  } catch (e) { log("Saved project could not be loaded: " + e.message, true); }
+  active = files["package.json"] !== undefined ? "package.json" : (files["index.html"] !== undefined ? "index.html" : Object.keys(files)[0]);
+  editor.value = files[active] || ""; render(); runProject();
+})();
+</script>
+</body>
+</html>
