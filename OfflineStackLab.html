@@ -12,31 +12,33 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:tran
 .app{height:100%;display:grid;grid-template-rows:38px 36px minmax(0,1fr) 22px}
 .topbar{display:flex;align-items:center;gap:12px;padding:0 12px;background:#1e2025;border-bottom:1px solid #131418}
 .brand{font-weight:650;letter-spacing:.2px;color:#f2f3f5;white-space:nowrap}.bolt{color:#58a6ff;font-size:19px;margin-right:4px}.project-name{margin-left:auto;color:#b9bdc6}.saved{color:var(--muted);font-size:11px}
-.toolbar{display:flex;align-items:center;gap:8px;padding:0 12px;background:#25272c;border-bottom:1px solid #17181b}.branch{color:#c4c7ce}.spacer{flex:1}
+.toolbar{display:flex;align-items:center;gap:8px;padding:0 12px;background:#25272c;border-bottom:1px solid #17181b}.branch{color:#c4c7ce;border-radius:4px;padding:5px 8px}.branch-menu-wrap{position:relative}.dropdown-menu{position:absolute;z-index:30;top:calc(100% + 5px);left:0;min-width:170px;padding:5px;background:#25272d;border:1px solid #454851;border-radius:5px;box-shadow:0 8px 24px #0008}.dropdown-menu button{display:block;width:100%;padding:8px;text-align:left;border-radius:3px}.spacer{flex:1}
 .toolbtn{border-radius:4px;padding:5px 9px;color:#c5c8cf}.run{background:#2469d8;color:white;font-weight:600}.run:hover{background:#3079eb}.share{border:1px solid #454851;border-radius:4px}
 .workspace{min-height:0;display:grid;grid-template-columns:42px 270px minmax(280px,1fr) minmax(300px,30%);background:var(--bg)}
 .activity{background:#1f2126;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:12px}.activity button{font-size:19px;width:40px;height:40px;color:#9da3ad}.activity button.active{color:#e1e4eb;border-left:2px solid var(--bright)}
-.explorer{min-width:0;background:#202227;border-right:1px solid var(--line);display:flex;flex-direction:column}.section-title{height:36px;padding:10px 12px;color:#b9bdc5;font-size:11px;font-weight:700;letter-spacing:.5px;display:flex;justify-content:space-between}.project-row{padding:7px 10px;color:#d4d7de;font-weight:600;border-top:1px solid #17191d;display:flex;align-items:center;gap:6px}.tree{overflow:auto;padding:2px 6px 12px;flex:1}.tree-row{height:25px;display:flex;align-items:center;gap:7px;padding:0 7px;border-radius:2px;white-space:nowrap;cursor:pointer;color:#c6c9d0}.tree-row:hover{background:#2a2d34}.tree-row.selected{background:#284e82;color:white}.tree-icon{width:15px;text-align:center;color:#80b5f3}.tree-actions{margin-left:auto;display:flex;gap:2px}.tiny{color:#aeb3bd;padding:2px 4px}
-.editor-area{min-width:0;min-height:0;display:grid;grid-template-rows:35px minmax(0,1fr) 190px;background:#181a1f}.tabs{display:flex;align-items:stretch;background:#202227;border-bottom:1px solid #30333a;overflow:auto}.tab{padding:8px 13px;border-right:1px solid #30333a;color:#aeb3bc;white-space:nowrap;cursor:pointer}.tab.active{background:#181a1f;color:#f0f2f5;border-top:2px solid var(--blue);padding-top:6px}.editor{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr);overflow:hidden}.lines{padding:12px 9px;text-align:right;color:#626873;background:#181a1f;overflow:hidden;user-select:none;font:13px/21px ui-monospace,SFMono-Regular,Consolas,monospace}.code{width:100%;height:100%;resize:none;border:0;outline:0;background:#181a1f;color:#d7dae0;padding:12px 10px;font:13px/21px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:2;overflow:auto}
-.bottom{min-height:0;border-top:1px solid #30333a;display:grid;grid-template-rows:34px minmax(0,1fr);background:#181a1f}.bottom-head{display:flex;align-items:center;gap:18px;padding:0 13px;color:#aeb3bc;font-size:11px;border-bottom:1px solid #282a30}.bottom-head .selected{color:#f0f1f3;border-bottom:1px solid var(--bright);height:100%;display:flex;align-items:center}.terminal{overflow:auto;padding:9px 14px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d1d5dc;white-space:pre-wrap}.term-prompt{color:#6fc5ff}.ok{color:var(--green)}.err{color:#ff8585}
+.explorer{min-width:0;background:#202227;border-right:1px solid var(--line);display:flex;flex-direction:column}.section-title{height:36px;padding:10px 12px;color:#b9bdc5;font-size:11px;font-weight:700;letter-spacing:.5px;display:flex;justify-content:space-between}.project-row{padding:7px 10px;color:#d4d7de;font-weight:600;border-top:1px solid #17191d;display:flex;align-items:center;gap:6px}.tree{overflow:auto;padding:2px 6px 12px;flex:1}.tree-row{min-height:25px;display:flex;align-items:center;gap:7px;padding:0 7px;border-radius:2px;white-space:nowrap;cursor:pointer;color:#c6c9d0}.tree-row:hover{background:#2a2d34}.tree-row.selected{background:#284e82;color:white}.tree-icon{width:15px;text-align:center;color:#80b5f3}.tree-actions{margin-left:auto;display:flex;gap:2px}.tiny{color:#aeb3bd;padding:2px 4px}.file-delete{margin-left:auto;color:#ff9b9b;opacity:0;padding:2px 5px;border-radius:3px}.tree-row:hover .file-delete,.file-delete:focus{opacity:1}.search-panel{padding:8px;overflow:auto;flex:1}.search-input{width:100%;padding:7px;border:1px solid #454851;border-radius:4px;background:#181a1f}.search-result{display:block;width:100%;padding:7px 4px;text-align:left;border-bottom:1px solid #30333a;font-size:11px}.search-result strong{display:block;color:#9cc8ff}.search-result span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#afb4bd}
+.editor-area{min-width:0;min-height:0;display:grid;grid-template-rows:35px minmax(0,1fr) var(--terminal-height,190px);background:#181a1f}.editor-area.terminal-collapsed{grid-template-rows:35px minmax(0,1fr) 34px}.tabs{display:flex;align-items:stretch;background:#202227;border-bottom:1px solid #30333a;overflow:auto}.tab{padding:8px 13px;border-right:1px solid #30333a;color:#aeb3bc;white-space:nowrap;cursor:pointer}.tab.active{background:#181a1f;color:#f0f2f5;border-top:2px solid var(--blue);padding-top:6px}.editor{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr);overflow:hidden}.lines{padding:12px 9px;text-align:right;color:#626873;background:#181a1f;overflow:hidden;user-select:none;font:13px/21px ui-monospace,SFMono-Regular,Consolas,monospace}.code{width:100%;height:100%;resize:none;border:0;outline:0;background:#181a1f;color:#d7dae0;padding:12px 10px;font:13px/21px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:2;overflow:auto}
+.bottom{min-height:0;border-top:1px solid #30333a;display:grid;grid-template-rows:4px 34px minmax(0,1fr);background:#181a1f}.terminal-resize{cursor:ns-resize;background:#181a1f}.terminal-resize:hover{background:var(--bright)}.bottom-head{display:flex;align-items:center;gap:18px;padding:0 13px;color:#aeb3bc;font-size:11px;border-bottom:1px solid #282a30}.bottom-head .selected{color:#f0f1f3;border-bottom:1px solid var(--bright);height:100%;display:flex;align-items:center}.terminal{overflow:auto;padding:9px 14px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d1d5dc;white-space:pre-wrap}.terminal-collapsed .bottom{grid-template-rows:34px}.terminal-collapsed .terminal,.terminal-collapsed .terminal-resize{display:none}.term-prompt{color:#6fc5ff}.ok{color:var(--green)}.err{color:#ff8585}
 .preview{min-width:0;min-height:0;border-left:1px solid var(--line);display:grid;grid-template-rows:36px minmax(0,1fr);background:#16171a}.preview-head{display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:#202227}.preview-title{font-size:11px;color:#c4c8d0}.url{margin-left:7px;flex:1;min-width:0;padding:4px 9px;border-radius:14px;background:#181a1f;color:#aeb4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #343740}.preview iframe{border:0;width:100%;height:100%;background:#fff}.status{background:#286bd1;color:#fff;display:flex;align-items:center;padding:0 10px;justify-content:space-between;font-size:11px}.status-left{display:flex;gap:16px;align-items:center}
 .file-input{display:none}.notice{padding:18px;color:var(--muted);font-size:12px}.mobile-nav{display:none}
+.home-screen{position:fixed;inset:0;z-index:50;display:none;overflow:auto;background:#181a1f;padding:clamp(20px,5vw,56px)}.home-screen.open{display:block}.home-wrap{width:min(980px,100%);margin:0 auto}.home-top{display:flex;align-items:center;gap:16px;margin-bottom:32px}.home-top h1{font-size:25px;margin:0}.home-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}.project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.project-card{min-height:116px;padding:15px;border:1px solid #383b43;border-radius:7px;background:#202227;text-align:left}.project-card strong{display:block;margin-bottom:8px;color:#e5e8ed}.project-card span{color:#aeb3bd;font-size:11px}.project-card .project-remove{float:right;color:#ff9b9b}.home-note{color:#aeb3bd;font-size:12px;max-width:740px;line-height:1.6}
 @media(max-width:850px){.workspace{grid-template-columns:38px 185px minmax(250px,1fr)}.preview{display:none}.editor-area{grid-column:3}.editor-area{grid-template-rows:35px minmax(0,1fr) 150px}}
-@media(max-width:560px){.workspace{grid-template-columns:34px minmax(0,1fr)}.explorer{display:none}.editor-area{grid-column:2}.topbar{gap:7px}.project-name{display:none}.saved{margin-left:auto}.toolbar{padding:0 6px}.toolbtn{padding:5px 7px}}
+@media(max-width:560px){.workspace{grid-template-columns:34px minmax(0,1fr)}.explorer{display:none}.editor-area{grid-column:2}.topbar{gap:7px}.project-name{display:none}.saved{margin-left:auto}.toolbar{min-width:0;gap:4px;padding:0 6px;overflow-x:auto;overflow-y:hidden}.toolbar .spacer{flex:0 0 0}.toolbar>*{flex-shrink:0}.toolbtn{padding:5px 7px}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar"><span class="brand"><span class="bolt">ϟ</span>StackLab <small style="font-weight:400;color:#969ba5">OFFLINE</small></span><span class="project-name">my-offline-project</span><span class="saved" id="saveState">Saved locally</span></header>
-  <nav class="toolbar"><span class="branch">⑂ main</span><span class="spacer"></span><button class="toolbtn" id="designBtn">◇ 3D Design</button><button class="toolbtn" id="importBtn" title="Import project JSON">Import</button><button class="toolbtn" id="exportBtn" title="Export project JSON">Export</button><button class="toolbtn run" id="runBtn">▶ Run</button><button class="toolbtn share" id="helpBtn">About</button></nav>
+  <nav class="toolbar"><span class="branch-menu-wrap"><button class="branch" id="mainMenu" aria-haspopup="true" aria-expanded="false">⑂ main ▾</button><span class="dropdown-menu" id="mainDropdown" hidden><button id="backToProjects">All projects</button></span></span><span class="spacer"></span><button class="toolbtn" id="terminalToolbarToggle" title="Show or hide terminal">Terminal</button><button class="toolbtn" id="designBtn">◇ 3D Design</button><button class="toolbtn" id="importBtn" title="Import project JSON">Import</button><button class="toolbtn" id="exportBtn" title="Export project JSON">Export</button><button class="toolbtn run" id="runBtn">▶ Run</button><button class="toolbtn share" id="helpBtn">About</button></nav>
   <main class="workspace">
-    <aside class="activity"><button class="active" title="Explorer">▣</button><button title="Search (coming soon)">⌕</button><button title="Source control (local files)">⑂</button><button title="Extensions (offline)">▦</button><span class="spacer"></span><button title="Settings">⚙</button></aside>
-    <aside class="explorer"><div class="section-title"><span>EXPLORER</span><span class="tree-actions"><button class="tiny" id="newFile" title="New file">＋</button><button class="tiny" id="resetBtn" title="Reset starter project">⟳</button></span></div><div class="project-row">⌄ &nbsp;MY-OFFLINE-PROJECT</div><div class="tree" id="fileTree"></div></aside>
-    <section class="editor-area"><div class="tabs" id="tabs"></div><div class="editor"><div class="lines" id="lineNumbers">1</div><textarea class="code" id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea></div><section class="bottom"><div class="bottom-head"><span>PROBLEMS</span><span>OUTPUT</span><span class="selected">TERMINAL</span><span class="spacer"></span><button id="clearOutput" title="Clear terminal">⌫</button></div><div class="terminal" id="terminal"><span class="term-prompt">~/my-offline-project</span> &nbsp;main<br>Ready. Edit files and select <b>Run</b> to refresh the preview.</div></section></section>
+    <aside class="activity"><button class="active" id="explorerToggle" title="Explorer">▣</button><button id="searchToggle" title="Search project files">⌕</button><button title="Source control (local files)">⑂</button><button title="Extensions (offline)">▦</button><span class="spacer"></span><button title="Settings">⚙</button></aside>
+    <aside class="explorer"><div class="section-title"><span id="sideTitle">EXPLORER</span><span class="tree-actions"><button class="tiny" id="newFile" title="New file">＋</button><button class="tiny" id="resetBtn" title="Reset starter project">⟳</button></span></div><div class="project-row">⌄ &nbsp;<span id="sideProjectName">MY-OFFLINE-PROJECT</span></div><div class="tree" id="fileTree"></div><div class="search-panel" id="searchPanel" hidden><input class="search-input" id="searchInput" type="search" placeholder="Search in project" aria-label="Search current project files"><div id="searchResults"></div></div></aside>
+    <section class="editor-area" id="editorArea"><div class="tabs" id="tabs"></div><div class="editor"><div class="lines" id="lineNumbers">1</div><textarea class="code" id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea></div><section class="bottom" id="terminalPanel"><div class="terminal-resize" id="terminalResize" title="Drag to resize terminal"></div><div class="bottom-head"><span>PROBLEMS</span><span>OUTPUT</span><span class="selected">TERMINAL</span><span class="spacer"></span><button id="clearOutput" title="Clear terminal">⌫</button><button id="terminalToggle" title="Collapse terminal">−</button></div><div class="terminal" id="terminal"><span class="term-prompt">~/my-offline-project</span> &nbsp;main<br>Ready. Edit files and select <b>Run</b> to refresh the preview.</div></section></section>
     <section class="preview"><div class="preview-head"><span class="preview-title">◉ &nbsp;Preview</span><span class="url">offline://my-offline-project/</span><button class="toolbtn" id="refreshBtn" title="Reload preview">⟳</button></div><iframe id="previewFrame" title="Live preview" sandbox="allow-scripts allow-forms"></iframe></section>
   </main>
   <footer class="status"><div class="status-left"><span>⑂ main</span><span>● 0 &nbsp;⚠ 0</span><span id="statusMsg">Offline workspace</span></div><span id="langLabel">HTML</span></footer>
 </div>
+<section class="home-screen" id="homeScreen" aria-label="Projects"><div class="home-wrap"><div class="home-top"><span class="brand"><span class="bolt">ϟ</span>StackLab <small style="font-weight:400;color:#969ba5">OFFLINE</small></span><span class="spacer"></span><button class="toolbtn" id="returnToEditor" hidden>Back to editor</button></div><h1>Your projects</h1><p class="home-note">Projects are saved in this browser on this Chromebook. Use project JSON to back them up or move them between devices. You can also import files from a folder you choose.</p><div class="home-actions"><button class="toolbtn run" id="createProject">＋ New project</button><button class="toolbtn" id="homeImport">Import project JSON</button><button class="toolbtn" id="openFolder">Open Chromebook folder</button></div><div class="project-list" id="projectList"></div></div></section>
 <input class="file-input" id="filePicker" type="file" accept=".json,application/json">
 <script>
 (() => {
@@ -135,7 +137,9 @@ server.listen(3000);
 }`
   };
   const storeKey = "stacklab-offline-project-v1";
-  let files = starter, active = "index.html", dirtyTimer;
+  const projectsKey = "stacklab-offline-projects-v1";
+  let projects = {}, projectId = "my-offline-project", projectName = "my-offline-project";
+  let files = JSON.parse(JSON.stringify(starter)), active = "index.html", dirtyTimer;
   const editor = document.getElementById("codeEditor");
   const tree = document.getElementById("fileTree");
   const tabs = document.getElementById("tabs");
@@ -144,9 +148,91 @@ server.listen(3000);
   const supported = /\.(html|htm|css|js|mjs|ts|json|txt|md)$/i;
   const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const icon = name => ({html:"◇",htm:"◇",css:"▤",js:"▣",mjs:"▣",ts:"TS",json:"{}",md:"M↓"})[name.split(".").pop().toLowerCase()] || "·";
+  function validFiles(value) {
+    return value && typeof value === "object" && !Array.isArray(value) &&
+      Object.keys(value).length > 0 &&
+      Object.entries(value).every(([name, content]) => supported.test(name) && typeof content === "string");
+  }
+  function uniqueProjectId(name) {
+    const base = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+    let id = base, suffix = 2;
+    while (projects[id]) id = `${base}-${suffix++}`;
+    return id;
+  }
   function persist() {
-    try { localStorage.setItem(storeKey, JSON.stringify(files)); document.getElementById("saveState").textContent = "Saved locally"; }
-    catch (e) { document.getElementById("saveState").textContent = "Local save unavailable"; log("Could not save to local storage: " + e.message, true); }
+    projects[projectId] = {name:projectName, files, updatedAt:Date.now()};
+    try {
+      localStorage.setItem(projectsKey, JSON.stringify(projects));
+      document.getElementById("saveState").textContent = "Saved locally";
+    } catch (e) {
+      document.getElementById("saveState").textContent = "Local save unavailable";
+      log("Could not save to local storage: " + e.message, true);
+    }
+  }
+  function renderProjects() {
+    const list = document.getElementById("projectList");
+    list.innerHTML = "";
+    Object.entries(projects).sort((a,b) => a[1].name.localeCompare(b[1].name)).forEach(([id, project]) => {
+      const card = document.createElement("button");
+      card.className = "project-card";
+      const remove = document.createElement("span");
+      remove.className = "project-remove";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", event => {
+        event.stopPropagation();
+        if (!confirm(`Delete the locally saved project "${project.name}"?`)) return;
+        const previous = projects[id];
+        delete projects[id];
+        try { localStorage.setItem(projectsKey, JSON.stringify(projects)); }
+        catch (e) { projects[id] = previous; log("Could not update saved projects: " + e.message, true); return; }
+        renderProjects();
+      });
+      const title = document.createElement("strong");
+      title.textContent = project.name;
+      const details = document.createElement("span");
+      details.textContent = `${Object.keys(project.files).length} files · Saved in this browser`;
+      card.append(remove, title, details);
+      card.addEventListener("click", () => openProject(id));
+      list.appendChild(card);
+    });
+    if (!list.children.length) {
+      const empty = document.createElement("p");
+      empty.className = "home-note";
+      empty.textContent = "No projects yet. Create a project or import a project JSON file.";
+      list.appendChild(empty);
+    }
+  }
+  function showHome() {
+    saveActive();
+    renderProjects();
+    document.getElementById("homeScreen").classList.add("open");
+    document.getElementById("returnToEditor").hidden = false;
+    document.getElementById("mainDropdown").hidden = true;
+    document.getElementById("mainMenu").setAttribute("aria-expanded", "false");
+  }
+  function openProject(id) {
+    const project = projects[id];
+    if (!project || !validFiles(project.files)) { alert("This saved project has no supported files."); return; }
+    projectId = id;
+    projectName = project.name;
+    files = project.files;
+    active = files["index.html"] !== undefined ? "index.html" : (files["index.htm"] !== undefined ? "index.htm" : Object.keys(files)[0]);
+    editor.value = files[active];
+    document.querySelector(".project-name").textContent = projectName;
+    document.getElementById("sideProjectName").textContent = projectName.toUpperCase();
+    document.querySelector(".url").textContent = `offline://${projectName}/`;
+    document.getElementById("homeScreen").classList.remove("open");
+    render();
+    renderSearch(document.getElementById("searchInput").value);
+    runProject();
+  }
+  function createProject(name, initialFiles=starter) {
+    const cleanName = name.trim() || "New project";
+    const id = uniqueProjectId(cleanName);
+    projects[id] = {name:cleanName, files:JSON.parse(JSON.stringify(initialFiles)), updatedAt:Date.now()};
+    try { localStorage.setItem(projectsKey, JSON.stringify(projects)); }
+    catch (e) { delete projects[id]; alert("Could not save project locally: " + e.message); return; }
+    openProject(id);
   }
   function log(text, error=false) {
     const row = document.createElement("div");
@@ -160,9 +246,10 @@ server.listen(3000);
     Object.keys(files).sort((a,b) => a.localeCompare(b)).forEach(name => {
       const row = document.createElement("div");
       row.className = "tree-row" + (name === active ? " selected" : "");
-      row.innerHTML = `<span class="tree-icon">${esc(icon(name))}</span><span>${esc(name)}</span>`;
+      row.innerHTML = `<span class="tree-icon">${esc(icon(name))}</span><span>${esc(name)}</span><button class="file-delete" type="button" title="Delete ${esc(name)}" aria-label="Delete ${esc(name)}">×</button>`;
       row.title = name;
       row.addEventListener("click", () => openFile(name));
+      row.querySelector(".file-delete").addEventListener("click", event => { event.stopPropagation(); deleteFile(name); });
       tree.appendChild(row);
     });
     tabs.innerHTML = "";
@@ -181,6 +268,49 @@ server.listen(3000);
     if (!(name in files)) return;
     if (active && editor.value !== files[active]) files[active] = editor.value;
     active = name; editor.value = files[name]; render();
+  }
+  function deleteFile(name) {
+    if (!(name in files)) return;
+    if (Object.keys(files).length < 2) { alert("A project must contain at least one file."); return; }
+    if (!confirm(`Delete "${name}" from this project? This cannot be undone.`)) return;
+    saveActive();
+    delete files[name];
+    if (active === name) {
+      active = Object.keys(files).sort((a,b) => a.localeCompare(b))[0];
+      editor.value = files[active];
+    }
+    render();
+    persist();
+  }
+  function renderSearch(query="") {
+    const results = document.getElementById("searchResults");
+    results.innerHTML = "";
+    const needle = query.trim().toLowerCase();
+    if (!needle) return;
+    if (active in files && editor.value !== files[active]) files[active] = editor.value;
+    let count = 0;
+    for (const [name, content] of Object.entries(files)) {
+      content.split("\n").forEach((line, index) => {
+        if (!line.toLowerCase().includes(needle) || count >= 200) return;
+        const result = document.createElement("button");
+        result.className = "search-result";
+        const location = document.createElement("strong");
+        location.textContent = `${name}:${index + 1}`;
+        const snippet = document.createElement("span");
+        snippet.textContent = line.trim() || "(blank line)";
+        result.append(location, snippet);
+        result.addEventListener("click", () => {
+          openFile(name);
+          const offset = editor.value.split("\n").slice(0, index).reduce((total, part) => total + part.length + 1, 0);
+          editor.focus();
+          editor.setSelectionRange(offset, offset + line.length);
+        });
+        results.appendChild(result);
+        count++;
+      });
+      if (count >= 200) break;
+    }
+    if (!count) results.textContent = "No matches in this project.";
   }
   function saveActive() {
     if (active in files) files[active] = editor.value;
@@ -296,7 +426,7 @@ server.listen(3000);
   }
   function runProject() {
     saveActive();
-    terminal.innerHTML = `<span class="term-prompt">~/my-offline-project</span> &nbsp;main<br><span class="ok">▶ Building offline project...</span>`;
+    terminal.innerHTML = `<span class="term-prompt">~/${esc(projectName)}</span> &nbsp;main<br><span class="ok">▶ Building offline project...</span>`;
     const html = files["index.html"] || files["index.htm"];
     if (!html) { log("No index.html or index.htm found in the project.", true); return; }
     let output = html;
@@ -368,6 +498,111 @@ server.listen(3000);
   document.getElementById("refreshBtn").addEventListener("click", runProject);
   document.getElementById("designBtn").addEventListener("click", () => { saveActive(); openDesigner(); });
   document.getElementById("clearOutput").addEventListener("click", () => { terminal.innerHTML = ""; });
+  document.getElementById("mainMenu").addEventListener("click", () => {
+    const menu = document.getElementById("mainDropdown");
+    menu.hidden = !menu.hidden;
+    document.getElementById("mainMenu").setAttribute("aria-expanded", String(!menu.hidden));
+  });
+  document.getElementById("backToProjects").addEventListener("click", showHome);
+  document.getElementById("returnToEditor").addEventListener("click", () => {
+    if (!projects[projectId]) {
+      const next = Object.keys(projects)[0];
+      if (next) openProject(next);
+      else createProject("my-offline-project", starter);
+      return;
+    }
+    saveActive();
+    document.getElementById("homeScreen").classList.remove("open");
+  });
+  document.getElementById("createProject").addEventListener("click", () => {
+    const name = prompt("Name your project");
+    if (name && name.trim()) createProject(name, {
+      "index.html": `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>${esc(name.trim())}</title>\n</head>\n<body>\n  <h1>${esc(name.trim())}</h1>\n</body>\n</html>`
+    });
+  });
+  document.getElementById("homeImport").addEventListener("click", () => document.getElementById("filePicker").click());
+  document.getElementById("openFolder").addEventListener("click", async () => {
+    if (!window.showDirectoryPicker) {
+      alert("Folder access is not available in this browser context. Use Import project JSON instead.");
+      return;
+    }
+    const originalProjects = projects;
+    let projectsChanged = false;
+    try {
+      const directory = await window.showDirectoryPicker({mode:"read"});
+      const folders = [];
+      const rootFiles = {};
+      for await (const [name, handle] of directory.entries()) {
+        if (handle.kind === "directory") folders.push([name, handle]);
+        else if (supported.test(name)) rootFiles[name] = await (await handle.getFile()).text();
+      }
+      const imported = [];
+      for (const [name, handle] of folders) {
+        const folderFiles = {};
+        for await (const [fileName, fileHandle] of handle.entries()) {
+          if (fileHandle.kind === "file" && supported.test(fileName)) folderFiles[fileName] = await (await fileHandle.getFile()).text();
+        }
+        if (validFiles(folderFiles)) imported.push([name, folderFiles]);
+      }
+      if (validFiles(rootFiles)) imported.push([directory.name, rootFiles]);
+      if (!imported.length) throw new Error("No supported text files were found in that folder or its immediate project folders.");
+      projects = {...projects};
+      projectsChanged = true;
+      for (const [name, contents] of imported) {
+        const id = uniqueProjectId(name);
+        projects[id] = {name, files:contents, updatedAt:Date.now()};
+      }
+      localStorage.setItem(projectsKey, JSON.stringify(projects));
+      renderProjects();
+      alert(`Imported ${imported.length} project${imported.length === 1 ? "" : "s"} into this browser's local storage.`);
+    } catch (error) {
+      if (projectsChanged) projects = originalProjects;
+      if (error.name !== "AbortError") alert("Could not open folder: " + error.message);
+    }
+  });
+  document.getElementById("explorerToggle").addEventListener("click", () => {
+    document.getElementById("fileTree").hidden = false;
+    document.getElementById("searchPanel").hidden = true;
+    document.getElementById("sideTitle").textContent = "EXPLORER";
+    document.getElementById("explorerToggle").classList.add("active");
+    document.getElementById("searchToggle").classList.remove("active");
+  });
+  document.getElementById("searchToggle").addEventListener("click", () => {
+    document.getElementById("fileTree").hidden = true;
+    document.getElementById("searchPanel").hidden = false;
+    document.getElementById("sideTitle").textContent = "SEARCH";
+    document.getElementById("searchToggle").classList.add("active");
+    document.getElementById("explorerToggle").classList.remove("active");
+    document.getElementById("searchInput").focus();
+    renderSearch(document.getElementById("searchInput").value);
+  });
+  document.getElementById("searchInput").addEventListener("input", event => renderSearch(event.target.value));
+  const editorArea = document.getElementById("editorArea");
+  const terminalPanel = document.getElementById("terminalPanel");
+  function toggleTerminal() {
+    const collapsed = editorArea.classList.toggle("terminal-collapsed");
+    document.getElementById("terminalToggle").textContent = collapsed ? "+" : "−";
+    document.getElementById("terminalToggle").title = collapsed ? "Expand terminal" : "Collapse terminal";
+    document.getElementById("terminalToolbarToggle").textContent = collapsed ? "Show terminal" : "Hide terminal";
+  }
+  document.getElementById("terminalToggle").addEventListener("click", toggleTerminal);
+  document.getElementById("terminalToolbarToggle").addEventListener("click", toggleTerminal);
+  document.getElementById("terminalResize").addEventListener("pointerdown", event => {
+    if (editorArea.classList.contains("terminal-collapsed")) return;
+    event.preventDefault();
+    const startY = event.clientY;
+    const startHeight = terminalPanel.getBoundingClientRect().height;
+    const move = moveEvent => {
+      const height = Math.max(70, Math.min(window.innerHeight * 0.6, startHeight + startY - moveEvent.clientY));
+      editorArea.style.setProperty("--terminal-height", `${height}px`);
+    };
+    const stop = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", stop);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop, {once:true});
+  });
   document.getElementById("newFile").addEventListener("click", () => {
     const name = prompt("New file name (for example: app.js)");
     if (!name) return;
@@ -378,32 +613,53 @@ server.listen(3000);
   });
   document.getElementById("resetBtn").addEventListener("click", () => {
     if (!confirm("Reset all project files to the starter example?")) return;
-    files = JSON.parse(JSON.stringify(starter)); active = "index.html"; openFile(active); persist(); runProject();
+    files = JSON.parse(JSON.stringify(starter));
+    active = "index.html";
+    editor.value = files[active];
+    render(); persist(); runProject();
   });
   document.getElementById("exportBtn").addEventListener("click", () => {
     saveActive();
-    const blob = new Blob([JSON.stringify({name:"my-offline-project",files},null,2)], {type:"application/json"});
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "my-offline-project.json"; a.click(); URL.revokeObjectURL(a.href);
+    const blob = new Blob([JSON.stringify({name:projectName,files},null,2)], {type:"application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${projectName.replace(/[^a-z0-9_-]+/gi,"-")}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   document.getElementById("importBtn").addEventListener("click", () => document.getElementById("filePicker").click());
   document.getElementById("filePicker").addEventListener("change", async e => {
     const file = e.target.files[0]; if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
-      if (!parsed.files || typeof parsed.files !== "object" || Array.isArray(parsed.files) || Object.entries(parsed.files).some(([k,v]) => !supported.test(k) || typeof v !== "string")) throw new Error("Expected a project JSON object with supported filenames and text contents.");
-      files = parsed.files; active = files["index.html"] !== undefined ? "index.html" : Object.keys(files)[0];
-      if (!active) throw new Error("The project contains no files.");
-      editor.value = files[active]; render(); persist(); log("Imported project " + file.name);
+      if (!validFiles(parsed.files)) throw new Error("Expected a project JSON object with supported filenames and text contents.");
+      const name = typeof parsed.name === "string" && parsed.name.trim() ? parsed.name.trim() : file.name.replace(/\.json$/i, "");
+      createProject(name, parsed.files);
+      log("Imported project " + file.name);
     } catch (err) { alert("Could not import project: " + err.message); }
     e.target.value = "";
   });
-  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file offline editor. It runs HTML, CSS, JavaScript, basic TypeScript, a custom WebGL 1.0 3D renderer (StackLab3D), an in-browser 3D scene designer, and an in-preview virtual server (StackLab.createServer) for /api routes. The designer makes cube-based scenes and saves them as game.js for the preview runner. The renderer is not full Three.js and has no model/texture loader. The virtual server is not Node.js and cannot open a network port, access the device filesystem, or install npm packages. package.json is project metadata only. Unity projects cannot be compiled here; Unity WebGL output must be built separately. Use Export/Import to move projects as JSON."));
+  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file offline editor. Projects are stored locally in this browser; use Import/Export or Open Chromebook folder to move projects. Browsers cannot access device folders without your permission, and folder import is a copy into browser storage. The editor runs HTML, CSS, JavaScript, basic TypeScript, a custom WebGL 1.0 3D renderer (StackLab3D), an in-browser 3D scene designer, and an in-preview virtual server for /api routes. The renderer is not full Three.js; the virtual server is not Node.js and cannot open network ports or install npm packages. Unity projects cannot be compiled here. Browser tabs use the system resources the browser grants them, but this page cannot force the Chromebook to allocate all CPU or RAM; close other tabs/apps and keep the device plugged in for heavier projects."));
   try {
-    const saved = JSON.parse(localStorage.getItem(storeKey));
-    if (saved && typeof saved === "object" && !Array.isArray(saved) && Object.entries(saved).every(([k,v]) => supported.test(k) && typeof v === "string") && Object.keys(saved).length) files = saved;
-  } catch (e) { log("Saved project could not be loaded: " + e.message, true); }
+    const savedProjects = JSON.parse(localStorage.getItem(projectsKey));
+    if (savedProjects && typeof savedProjects === "object" && !Array.isArray(savedProjects)) {
+      for (const [id, project] of Object.entries(savedProjects)) {
+        if (typeof id === "string" && project && typeof project.name === "string" && validFiles(project.files)) projects[id] = project;
+      }
+    }
+    if (!Object.keys(projects).length) {
+      const saved = JSON.parse(localStorage.getItem(storeKey));
+      if (validFiles(saved)) projects[projectId] = {name:projectName, files:saved, updatedAt:Date.now()};
+    }
+  } catch (e) { log("Saved projects could not be loaded: " + e.message, true); }
+  if (!Object.keys(projects).length) projects[projectId] = {name:projectName, files, updatedAt:Date.now()};
+  projectId = projects[projectId] ? projectId : Object.keys(projects)[0];
+  projectName = projects[projectId].name;
+  files = projects[projectId].files;
   active = files["package.json"] !== undefined ? "package.json" : (files["index.html"] !== undefined ? "index.html" : Object.keys(files)[0]);
-  editor.value = files[active] || ""; render(); runProject();
+  editor.value = files[active] || "";
+  document.querySelector(".project-name").textContent = projectName;
+  document.getElementById("sideProjectName").textContent = projectName.toUpperCase();
+  document.querySelector(".url").textContent = `offline://${projectName}/`;
+  try { localStorage.setItem(projectsKey, JSON.stringify(projects)); }
+  catch (e) { log("Could not initialize browser-local project storage: " + e.message, true); }
+  render(); renderProjects(); runProject();
 })();
 </script>
 </body>
