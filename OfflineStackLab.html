@@ -21,10 +21,6 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:tran
 .bottom{min-height:0;border-top:1px solid #30333a;display:grid;grid-template-rows:34px minmax(0,1fr);background:#181a1f}.bottom-head{display:flex;align-items:center;gap:18px;padding:0 13px;color:#aeb3bc;font-size:11px;border-bottom:1px solid #282a30}.bottom-head .selected{color:#f0f1f3;border-bottom:1px solid var(--bright);height:100%;display:flex;align-items:center}.terminal{overflow:auto;padding:9px 14px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d1d5dc;white-space:pre-wrap}.term-prompt{color:#6fc5ff}.ok{color:var(--green)}.err{color:#ff8585}
 .preview{min-width:0;min-height:0;border-left:1px solid var(--line);display:grid;grid-template-rows:36px minmax(0,1fr);background:#16171a}.preview-head{display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:#202227}.preview-title{font-size:11px;color:#c4c8d0}.url{margin-left:7px;flex:1;min-width:0;padding:4px 9px;border-radius:14px;background:#181a1f;color:#aeb4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #343740}.preview iframe{border:0;width:100%;height:100%;background:#fff}.status{background:#286bd1;color:#fff;display:flex;align-items:center;padding:0 10px;justify-content:space-between;font-size:11px}.status-left{display:flex;gap:16px;align-items:center}
 .file-input{display:none}.notice{padding:18px;color:var(--muted);font-size:12px}.mobile-nav{display:none}
-.game-shell{width:min(920px,calc(100% - 32px));margin:28px auto;padding:24px;border:1px solid #303744;border-radius:16px;background:#191e27;box-shadow:0 24px 80px #0006}
-.game-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.game-header h1{margin:0;color:#f0f3f8;font-size:24px}.game-header p{margin:0 0 3px;color:#8da0ba;font-size:10px;font-weight:700;letter-spacing:.16em}.engine-badge{color:#92a1b5;font-size:11px}
-.game-canvas{display:block;width:100%;height:min(55vh,460px);min-height:240px;border:1px solid #313d50;border-radius:10px;background:#101722;outline:none}
-.game-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;color:#aab3c1;font-size:12px}.game-controls button{padding:8px 12px}.game-controls #message{margin:0;min-height:0;color:#9bd5ae}
 @media(max-width:850px){.workspace{grid-template-columns:38px 185px minmax(250px,1fr)}.preview{display:none}.editor-area{grid-column:3}.editor-area{grid-template-rows:35px minmax(0,1fr) 150px}}
 @media(max-width:560px){.workspace{grid-template-columns:34px minmax(0,1fr)}.explorer{display:none}.editor-area{grid-column:2}.topbar{gap:7px}.project-name{display:none}.saved{margin-left:auto}.toolbar{padding:0 6px}.toolbtn{padding:5px 7px}}
 </style>
@@ -32,7 +28,7 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:tran
 <body>
 <div class="app">
   <header class="topbar"><span class="brand"><span class="bolt">ϟ</span>StackLab <small style="font-weight:400;color:#969ba5">OFFLINE</small></span><span class="project-name">my-offline-project</span><span class="saved" id="saveState">Saved locally</span></header>
-  <nav class="toolbar"><span class="branch">⑂ main</span><span class="spacer"></span><button class="toolbtn" id="importBtn" title="Import project JSON">Import</button><button class="toolbtn" id="exportBtn" title="Export project JSON">Export</button><button class="toolbtn run" id="runBtn">▶ Run</button><button class="toolbtn share" id="helpBtn">About</button></nav>
+  <nav class="toolbar"><span class="branch">⑂ main</span><span class="spacer"></span><button class="toolbtn" id="designBtn">◇ 3D Design</button><button class="toolbtn" id="importBtn" title="Import project JSON">Import</button><button class="toolbtn" id="exportBtn" title="Export project JSON">Export</button><button class="toolbtn run" id="runBtn">▶ Run</button><button class="toolbtn share" id="helpBtn">About</button></nav>
   <main class="workspace">
     <aside class="activity"><button class="active" title="Explorer">▣</button><button title="Search (coming soon)">⌕</button><button title="Source control (local files)">⑂</button><button title="Extensions (offline)">▦</button><span class="spacer"></span><button title="Settings">⚙</button></aside>
     <aside class="explorer"><div class="section-title"><span>EXPLORER</span><span class="tree-actions"><button class="tiny" id="newFile" title="New file">＋</button><button class="tiny" id="resetBtn" title="Reset starter project">⟳</button></span></div><div class="project-row">⌄ &nbsp;MY-OFFLINE-PROJECT</div><div class="tree" id="fileTree"></div></aside>
@@ -232,12 +228,14 @@ server.listen(3000);
       const camera={position:[0,1.8,6],target:[0,-0.25,0],fov:55};
       const faces=[[0,1,2,0,2,3],[1,5,6,1,6,2],[5,4,7,5,7,6],[4,0,3,4,3,7],[3,2,6,3,6,7],[4,5,1,4,1,0]];
       const vertices=[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]],shade=[1,.78,.62,.82,1.12,.52];
-      function addCube(options={}){const base=options.color||[.3,.65,1],positions=[],colors=[];
+      function addCube(options={}){const base=(options.color||[.3,.65,1]).slice(),positions=[],colors=[];
         faces.forEach((face,side)=>face.forEach(index=>{positions.push(...vertices[index]);const b=shade[side];colors.push(Math.min(1,base[0]*b),Math.min(1,base[1]*b),Math.min(1,base[2]*b))}));
         const pb=gl.createBuffer(),cb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(positions),gl.STATIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,cb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(colors),gl.STATIC_DRAW);
         const position=options.position||[0,0,0],scale=options.scale||[options.size||1,options.size||1,options.size||1];
-        const mesh={position:position.slice(),rotation:(options.rotation||[0,0,0]).slice(),scale:scale.slice(),buffers:[pb,cb],count:positions.length/3};meshes.push(mesh);return mesh
+        const mesh={position:position.slice(),rotation:(options.rotation||[0,0,0]).slice(),scale:scale.slice(),color:base,buffers:[pb,cb],count:positions.length/3};meshes.push(mesh);return mesh
       }
+      function setColor(mesh,base){if(!meshes.includes(mesh))return;mesh.color=base.slice();const colors=[];faces.forEach((face,side)=>face.forEach(()=>{const b=shade[side];colors.push(Math.min(1,base[0]*b),Math.min(1,base[1]*b),Math.min(1,base[2]*b))}));gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffers[1]);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(colors),gl.STATIC_DRAW)}
+      function remove(mesh){const i=meshes.indexOf(mesh);if(i<0)return;gl.deleteBuffer(mesh.buffers[0]);gl.deleteBuffer(mesh.buffers[1]);meshes.splice(i,1)}
       function onUpdate(callback){updates.push(callback)}
       let running=false,last=0,raf=0;
       function draw(now){if(!running)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;updates.forEach(fn=>fn(dt));
@@ -252,10 +250,50 @@ server.listen(3000);
       function stop(){running=false;if(raf)cancelAnimationFrame(raf)}
       canvas.addEventListener("pointerdown",()=>canvas.focus());
       parent.postMessage({stacklab:true,kind:"engine",msg:"Custom WebGL 1.0 game renderer initialized"},"*");
-      return{canvas,gl,camera,addCube,onUpdate,start,stop}
+      return{canvas,gl,camera,addCube,setColor,remove,onUpdate,start,stop}
     }
     window.StackLab3D={createRenderer};
   })();`;
+  function openDesigner() {
+    const designer = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+      *{box-sizing:border-box}body{margin:0;background:#11151c;color:#e3e7ed;font:13px system-ui,Arial,sans-serif}
+      .layout{height:100vh;display:grid;grid-template-rows:48px minmax(0,1fr)}header{display:flex;align-items:center;gap:12px;padding:0 14px;background:#202630;border-bottom:1px solid #343c48}
+      header strong{font-size:14px}header span{color:#9aa8ba;font-size:11px}.actions{margin-left:auto;display:flex;gap:7px}
+      button{border:1px solid #414a59;border-radius:5px;background:#282f3a;color:#e3e7ed;padding:7px 10px;cursor:pointer}button:hover{background:#374252}button.primary{background:#286bd1;border-color:#286bd1}
+      main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 250px}.viewport{min-height:0;padding:12px;background:#141922}
+      canvas{width:100%;height:100%;display:block;border:1px solid #303947;border-radius:7px;background:#101722;outline:none}
+      aside{padding:14px;background:#202630;border-left:1px solid #343c48;overflow:auto}h2{font-size:13px;margin:0 0 12px}
+      .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.field{display:flex;flex-direction:column;gap:4px;color:#aeb8c6;font-size:11px}
+      input{width:100%;min-width:0;background:#151a22;color:#e6eaf0;border:1px solid #3a4350;border-radius:4px;padding:6px}
+      input[type=color]{height:32px;padding:2px}.object-list{display:grid;gap:5px;margin-bottom:16px}.object-list button{text-align:left}.object-list button.active{border-color:#5593ef;background:#263a58}
+      .hint{color:#9da8b7;font-size:11px;line-height:1.55}.section{border-top:1px solid #343c48;padding-top:14px;margin-top:14px}
+      @media(max-width:650px){main{grid-template-columns:minmax(0,1fr) 185px}.engine-caption{display:none}}@media(max-width:450px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 220px}aside{border-left:0;border-top:1px solid #343c48}}
+    </style></head><body><div class="layout"><header><strong>◇ 3D Scene Designer</strong><span class="engine-caption">StackLab WebGL · local scene editing</span><div class="actions"><button id="add">＋ Add cube</button><button id="remove">Remove</button><button class="primary" id="save">Save to game.js</button><button id="cancel">Back</button></div></header>
+    <main><div class="viewport"><canvas id="scene" tabindex="0" aria-label="3D scene"></canvas></div><aside><h2>Scene objects</h2><div class="object-list" id="objects"></div><div class="section"><h2>Transform</h2><div class="row"><label class="field">Position X<input data-group="position" data-index="0" type="number" step=".1"></label><label class="field">Y<input data-group="position" data-index="1" type="number" step=".1"></label><label class="field">Z<input data-group="position" data-index="2" type="number" step=".1"></label></div>
+    <div class="row"><label class="field">Rotation X °<input data-group="rotation" data-index="0" type="number" step="5"></label><label class="field">Y °<input data-group="rotation" data-index="1" type="number" step="5"></label><label class="field">Z °<input data-group="rotation" data-index="2" type="number" step="5"></label></div>
+    <div class="row"><label class="field">Scale X<input data-group="scale" data-index="0" type="number" min=".05" step=".1"></label><label class="field">Y<input data-group="scale" data-index="1" type="number" min=".05" step=".1"></label><label class="field">Z<input data-group="scale" data-index="2" type="number" min=".05" step=".1"></label></div>
+    <label class="field">Material color<input id="color" type="color"></label></div><p class="hint section">Use Add cube, select an object, and edit its position, rotation, scale, and color. The saved scene becomes editable JavaScript in the project’s game.js and runs in the preview when you press Run.</p></aside></main></div>
+    <script>${graphicsRuntime}<\/script><script>
+    const game=StackLab3D.createRenderer(document.querySelector("#scene"));
+    game.camera.position=[0,2.4,12];game.camera.target=[0,-.3,0];game.camera.fov=60;
+    game.addCube({position:[0,-1.05,0],scale:[5,.12,3],color:[.18,.24,.34]});
+    const objects=[];let selected=-1,serial=2;
+    const list=document.querySelector("#objects"),inputs=[...document.querySelectorAll("[data-group]")],colorInput=document.querySelector("#color");
+    function add(label,opts){const mesh=game.addCube(opts);objects.push({label,mesh});select(objects.length-1)}
+    function select(i){selected=i;list.innerHTML="";objects.forEach((item,index)=>{const b=document.createElement("button");b.textContent=item.label;b.className=index===selected?"active":"";b.onclick=()=>select(index);list.appendChild(b)});
+      const item=objects[selected];inputs.forEach(input=>{input.disabled=!item;if(item){const val=item.mesh[input.dataset.group][Number(input.dataset.index)];input.value=(input.dataset.group==="rotation"?val*180/Math.PI:val).toFixed(2)}});colorInput.disabled=!item;if(item)colorInput.value="#"+item.mesh.color.map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
+    function selectedMesh(){return selected>=0&&objects[selected]?objects[selected].mesh:null}
+    inputs.forEach(input=>input.addEventListener("input",()=>{const mesh=selectedMesh();if(!mesh)return;let value=Number(input.value);if(!Number.isFinite(value))return;if(input.dataset.group==="rotation")value*=Math.PI/180;if(input.dataset.group==="scale")value=Math.max(.05,value);mesh[input.dataset.group][Number(input.dataset.index)]=value}));
+    colorInput.addEventListener("input",()=>{const mesh=selectedMesh();if(!mesh)return;const hex=colorInput.value;game.setColor(mesh,[parseInt(hex.slice(1,3),16)/255,parseInt(hex.slice(3,5),16)/255,parseInt(hex.slice(5,7),16)/255])});
+    document.querySelector("#add").onclick=()=>{serial++;add("Cube "+serial,{position:[0,0,0],color:[.22,.57,1]})};
+    document.querySelector("#remove").onclick=()=>{const mesh=selectedMesh();if(!mesh)return;game.remove(mesh);objects.splice(selected,1);select(Math.min(selected,objects.length-1))};
+    document.querySelector("#save").onclick=()=>{const scene=objects.map(o=>({position:o.mesh.position,rotation:o.mesh.rotation,scale:o.mesh.scale,color:o.mesh.color}));const code="// Generated by the StackLab 3D Scene Designer.\\nconst game = StackLab3D.createRenderer(document.querySelector(\\"#gameCanvas\\"));\\n"+scene.map(o=>"game.addCube("+JSON.stringify(o)+");").join("\\n")+"\\ngame.start();\\n";parent.postMessage({stacklab:true,kind:"save-game",content:code},"*")};
+    document.querySelector("#cancel").onclick=()=>parent.postMessage({stacklab:true,kind:"exit-designer"},"*");
+    add("Ground",{position:[0,-1.05,0],scale:[5,.12,3],color:[.18,.24,.34]});add("Cube 1",{position:[0,0,0],color:[.22,.57,1]});add("Cube 2",{position:[1.6,-.3,-1],scale:[.65,.65,.65],color:[.95,.4,.25]});game.start();
+    <\/script></body></html>`;
+    frame.srcdoc = designer;
+    document.getElementById("statusMsg").textContent = "3D Scene Designer";
+  }
   function runProject() {
     saveActive();
     terminal.innerHTML = `<span class="term-prompt">~/my-offline-project</span> &nbsp;main<br><span class="ok">▶ Building offline project...</span>`;
@@ -303,6 +341,14 @@ server.listen(3000);
     if (e.data.kind === "error") log("Preview error: " + e.data.msg, true);
     if (e.data.kind === "server") log(e.data.msg);
     if (e.data.kind === "engine") log(e.data.msg);
+    if (e.data.kind === "save-game" && typeof e.data.content === "string") {
+      saveActive();
+      files["game.js"] = e.data.content;
+      persist();
+      log("3D scene saved to game.js.");
+      runProject();
+    }
+    if (e.data.kind === "exit-designer") runProject();
   });
   editor.addEventListener("input", () => {
     document.getElementById("lineNumbers").textContent = Array.from({length:Math.max(1,editor.value.split("\n").length)},(_,i)=>i+1).join("\n");
@@ -320,6 +366,7 @@ server.listen(3000);
   });
   document.getElementById("runBtn").addEventListener("click", runProject);
   document.getElementById("refreshBtn").addEventListener("click", runProject);
+  document.getElementById("designBtn").addEventListener("click", () => { saveActive(); openDesigner(); });
   document.getElementById("clearOutput").addEventListener("click", () => { terminal.innerHTML = ""; });
   document.getElementById("newFile").addEventListener("click", () => {
     const name = prompt("New file name (for example: app.js)");
@@ -350,7 +397,7 @@ server.listen(3000);
     } catch (err) { alert("Could not import project: " + err.message); }
     e.target.value = "";
   });
-  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file offline editor. It runs HTML, CSS, JavaScript, basic TypeScript, a custom WebGL 1.0 3D renderer (StackLab3D), and an in-preview virtual server (StackLab.createServer) for /api routes. The renderer supports animated colored cubes, perspective cameras, and keyboard-driven scenes; it is not full Three.js and has no model/texture loader. The virtual server is not Node.js and cannot open a network port, access the device filesystem, or install npm packages. package.json is project metadata only. Unity projects cannot be compiled here; Unity WebGL output must be built separately. Use Export/Import to move projects as JSON."));
+  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file offline editor. It runs HTML, CSS, JavaScript, basic TypeScript, a custom WebGL 1.0 3D renderer (StackLab3D), an in-browser 3D scene designer, and an in-preview virtual server (StackLab.createServer) for /api routes. The designer makes cube-based scenes and saves them as game.js for the preview runner. The renderer is not full Three.js and has no model/texture loader. The virtual server is not Node.js and cannot open a network port, access the device filesystem, or install npm packages. package.json is project metadata only. Unity projects cannot be compiled here; Unity WebGL output must be built separately. Use Export/Import to move projects as JSON."));
   try {
     const saved = JSON.parse(localStorage.getItem(storeKey));
     if (saved && typeof saved === "object" && !Array.isArray(saved) && Object.entries(saved).every(([k,v]) => supported.test(k) && typeof v === "string") && Object.keys(saved).length) files = saved;
