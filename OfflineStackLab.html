@@ -21,6 +21,10 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:tran
 .bottom{min-height:0;border-top:1px solid #30333a;display:grid;grid-template-rows:34px minmax(0,1fr);background:#181a1f}.bottom-head{display:flex;align-items:center;gap:18px;padding:0 13px;color:#aeb3bc;font-size:11px;border-bottom:1px solid #282a30}.bottom-head .selected{color:#f0f1f3;border-bottom:1px solid var(--bright);height:100%;display:flex;align-items:center}.terminal{overflow:auto;padding:9px 14px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d1d5dc;white-space:pre-wrap}.term-prompt{color:#6fc5ff}.ok{color:var(--green)}.err{color:#ff8585}
 .preview{min-width:0;min-height:0;border-left:1px solid var(--line);display:grid;grid-template-rows:36px minmax(0,1fr);background:#16171a}.preview-head{display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:#202227}.preview-title{font-size:11px;color:#c4c8d0}.url{margin-left:7px;flex:1;min-width:0;padding:4px 9px;border-radius:14px;background:#181a1f;color:#aeb4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #343740}.preview iframe{border:0;width:100%;height:100%;background:#fff}.status{background:#286bd1;color:#fff;display:flex;align-items:center;padding:0 10px;justify-content:space-between;font-size:11px}.status-left{display:flex;gap:16px;align-items:center}
 .file-input{display:none}.notice{padding:18px;color:var(--muted);font-size:12px}.mobile-nav{display:none}
+.game-shell{width:min(920px,calc(100% - 32px));margin:28px auto;padding:24px;border:1px solid #303744;border-radius:16px;background:#191e27;box-shadow:0 24px 80px #0006}
+.game-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.game-header h1{margin:0;color:#f0f3f8;font-size:24px}.game-header p{margin:0 0 3px;color:#8da0ba;font-size:10px;font-weight:700;letter-spacing:.16em}.engine-badge{color:#92a1b5;font-size:11px}
+.game-canvas{display:block;width:100%;height:min(55vh,460px);min-height:240px;border:1px solid #313d50;border-radius:10px;background:#101722;outline:none}
+.game-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;color:#aab3c1;font-size:12px}.game-controls button{padding:8px 12px}.game-controls #message{margin:0;min-height:0;color:#9bd5ae}
 @media(max-width:850px){.workspace{grid-template-columns:38px 185px minmax(250px,1fr)}.preview{display:none}.editor-area{grid-column:3}.editor-area{grid-template-rows:35px minmax(0,1fr) 150px}}
 @media(max-width:560px){.workspace{grid-template-columns:34px minmax(0,1fr)}.explorer{display:none}.editor-area{grid-column:2}.topbar{gap:7px}.project-name{display:none}.saved{margin-left:auto}.toolbar{padding:0 6px}.toolbtn{padding:5px 7px}}
 </style>
@@ -51,14 +55,12 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:tran
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="card">
-    <div class="spark">✦</div>
-    <p class="eyebrow">YOUR OFFLINE WORKSPACE</p>
-    <h1>Hello, <span>StackLab</span></h1>
-    <p>Edit <code>index.html</code>, <code>styles.css</code>, <code>app.ts</code>, or <code>server.js</code>, then press Run.</p>
-    <button id="hello">Try the app</button>
-    <p id="message" aria-live="polite"></p>
+  <main class="game-shell">
+    <header class="game-header"><div><p>OFFLINE GAME RUNTIME</p><h1>3D Sandbox</h1></div><span class="engine-badge">Custom WebGL 1.0 · no external libraries</span></header>
+    <canvas class="game-canvas" id="gameCanvas" tabindex="0" aria-label="Interactive 3D game sandbox"></canvas>
+    <div class="game-controls"><span>Move the cube with WASD or arrow keys.</span><button id="hello">Test virtual API</button><span id="message" aria-live="polite"></span></div>
   </main>
+  <script src="./game.js"><\/script>
   <script src="./app.ts"><\/script>
 </body>
 </html>`,
@@ -76,20 +78,47 @@ p { color: #aab3c1; }
 code { color: #b6d2ff; }
 button { padding: 11px 18px; border: 0; border-radius: 8px; background: #3478e5; color: white; font-weight: 700; cursor: pointer; }
 button:hover { background: #4a8afa; }
-#message { min-height: 24px; color: #9bd5ae; }`,
+#message { min-height: 24px; color: #9bd5ae; }
+.game-shell { width: min(920px, calc(100% - 32px)); margin: 20px auto; padding: 22px; border: 1px solid #303744; border-radius: 16px; background: #191e27; }
+.game-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.game-header h1 { margin: 0; color: #f0f3f8; font-size: 24px; }
+.game-header p { margin: 0 0 3px; color: #8da0ba; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.engine-badge { color: #92a1b5; font-size: 11px; }
+.game-canvas { display: block; width: 100%; height: min(55vh, 460px); min-height: 240px; border: 1px solid #313d50; border-radius: 10px; background: #101722; outline: none; }
+.game-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 14px; color: #aab3c1; font-size: 12px; }
+.game-controls button { padding: 8px 12px; }
+.game-controls #message { margin: 0; min-height: 0; color: #9bd5ae; }`,
     "app.ts": `// TypeScript (basic): annotations and interfaces are stripped before running.
-interface Greeting {
-  text: string;
-}
-
-const greeting: Greeting = { text: "It works — the custom offline server answered this request." };
-
 document.querySelector<HTMLButtonElement>("#hello")?.addEventListener("click", async () => {
   const response = await fetch("/api/greeting");
   const result = await response.json();
   const message = document.querySelector<HTMLElement>("#message");
-  if (message) message.textContent = result.text || greeting.text;
+  if (message) message.textContent = result.text || "The virtual API replied.";
 });
+`,
+    "game.js": `// A small interactive 3D scene, rendered by the built-in StackLab3D engine.
+const canvas = document.querySelector("#gameCanvas");
+const game = StackLab3D.createRenderer(canvas);
+const player = game.addCube({ position: [0, -0.15, 0], scale: [0.72, 0.72, 0.72], color: [0.22, 0.57, 1] });
+game.addCube({ position: [0, -1.05, 0], scale: [5, 0.12, 3], color: [0.18, 0.24, 0.34] });
+game.addCube({ position: [-2, -0.45, -0.8], scale: [0.55, 0.55, 0.55], color: [0.95, 0.42, 0.28] });
+game.addCube({ position: [1.8, -0.55, -1.2], scale: [0.45, 0.45, 0.45], color: [0.47, 0.82, 0.55] });
+game.addCube({ position: [0.4, 0.55, -1.8], scale: [0.35, 0.35, 0.35], color: [0.92, 0.72, 0.25] });
+const keys = new Set();
+addEventListener("keydown", event => { if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d"].includes(event.key)) { keys.add(event.key.toLowerCase()); event.preventDefault(); } });
+addEventListener("keyup", event => keys.delete(event.key.toLowerCase()));
+game.onUpdate(delta => {
+  const speed = 2.4 * delta;
+  if (keys.has("arrowleft") || keys.has("a")) player.position[0] -= speed;
+  if (keys.has("arrowright") || keys.has("d")) player.position[0] += speed;
+  if (keys.has("arrowup") || keys.has("w")) player.position[2] -= speed;
+  if (keys.has("arrowdown") || keys.has("s")) player.position[2] += speed;
+  player.position[0] = Math.max(-2.2, Math.min(2.2, player.position[0]));
+  player.position[2] = Math.max(-1.9, Math.min(1.2, player.position[2]));
+  player.rotation[0] += delta * 0.5;
+  player.rotation[1] += delta * 0.8;
+});
+game.start();
 `,
     "server.js": `// StackLab's in-browser server: routes work inside this preview only.
 const server = StackLab.createServer();
@@ -176,6 +205,57 @@ server.listen(3000);
     s = s.replace(/^\s*import\s+type\s+.*?;\s*$/gm, "");
     return s;
   }
+  const graphicsRuntime = `(function(){
+    function identity(){return [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}
+    function multiply(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+    function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2),nf=1/(near-far),o=new Array(16).fill(0);o[0]=f/aspect;o[5]=f;o[10]=(far+near)*nf;o[11]=-1;o[14]=2*far*near*nf;return o}
+    function normalize(v){const n=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/n,v[1]/n,v[2]/n]}
+    function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+    function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+    function lookAt(eye,target){const z=normalize([eye[0]-target[0],eye[1]-target[1],eye[2]-target[2]]),x=normalize(cross([0,1,0],z)),y=cross(z,x),o=identity();o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-dot(x,eye);o[13]=-dot(y,eye);o[14]=-dot(z,eye);return o}
+    function modelMatrix(mesh){let m=identity(),r=identity(),c,s;const p=mesh.position,q=mesh.rotation,k=mesh.scale;
+      m[12]=p[0];m[13]=p[1];m[14]=p[2];
+      c=Math.cos(q[0]);s=Math.sin(q[0]);r=identity();r[5]=c;r[6]=s;r[9]=-s;r[10]=c;m=multiply(m,r);
+      c=Math.cos(q[1]);s=Math.sin(q[1]);r=identity();r[0]=c;r[2]=-s;r[8]=s;r[10]=c;m=multiply(m,r);
+      c=Math.cos(q[2]);s=Math.sin(q[2]);r=identity();r[0]=c;r[1]=s;r[4]=-s;r[5]=c;m=multiply(m,r);
+      r=identity();r[0]=k[0];r[5]=k[1];r[10]=k[2];return multiply(m,r)
+    }
+    function shader(gl,type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const message=gl.getShaderInfoLog(s);gl.deleteShader(s);throw new Error("WebGL shader: "+message)}return s}
+    function createRenderer(canvas){
+      const gl=canvas.getContext("webgl",{antialias:true,alpha:false})||canvas.getContext("experimental-webgl");
+      if(!gl)throw new Error("WebGL is unavailable in this browser.");
+      const vs=shader(gl,gl.VERTEX_SHADER,"attribute vec3 aPosition;attribute vec3 aColor;uniform mat4 uMVP;varying vec3 vColor;void main(){gl_Position=uMVP*vec4(aPosition,1.0);vColor=aColor;}");
+      const fs=shader(gl,gl.FRAGMENT_SHADER,"precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.0);}");
+      const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error("WebGL program: "+gl.getProgramInfoLog(program));
+      const positionLoc=gl.getAttribLocation(program,"aPosition"),colorLoc=gl.getAttribLocation(program,"aColor"),mvpLoc=gl.getUniformLocation(program,"uMVP"),meshes=[],updates=[];
+      const camera={position:[0,1.8,6],target:[0,-0.25,0],fov:55};
+      const faces=[[0,1,2,0,2,3],[1,5,6,1,6,2],[5,4,7,5,7,6],[4,0,3,4,3,7],[3,2,6,3,6,7],[4,5,1,4,1,0]];
+      const vertices=[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]],shade=[1,.78,.62,.82,1.12,.52];
+      function addCube(options={}){const base=options.color||[.3,.65,1],positions=[],colors=[];
+        faces.forEach((face,side)=>face.forEach(index=>{positions.push(...vertices[index]);const b=shade[side];colors.push(Math.min(1,base[0]*b),Math.min(1,base[1]*b),Math.min(1,base[2]*b))}));
+        const pb=gl.createBuffer(),cb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(positions),gl.STATIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,cb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(colors),gl.STATIC_DRAW);
+        const position=options.position||[0,0,0],scale=options.scale||[options.size||1,options.size||1,options.size||1];
+        const mesh={position:position.slice(),rotation:(options.rotation||[0,0,0]).slice(),scale:scale.slice(),buffers:[pb,cb],count:positions.length/3};meshes.push(mesh);return mesh
+      }
+      function onUpdate(callback){updates.push(callback)}
+      let running=false,last=0,raf=0;
+      function draw(now){if(!running)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;updates.forEach(fn=>fn(dt));
+        const ratio=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.floor(canvas.clientWidth*ratio)),h=Math.max(1,Math.floor(canvas.clientHeight*ratio));
+        if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+        gl.viewport(0,0,w,h);gl.clearColor(.055,.075,.11,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(program);
+        const view=lookAt(camera.position,camera.target),projection=perspective(camera.fov*Math.PI/180,w/h,.1,100),vp=multiply(projection,view);
+        meshes.forEach(mesh=>{gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffers[0]);gl.enableVertexAttribArray(positionLoc);gl.vertexAttribPointer(positionLoc,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffers[1]);gl.enableVertexAttribArray(colorLoc);gl.vertexAttribPointer(colorLoc,3,gl.FLOAT,false,0,0);gl.uniformMatrix4fv(mvpLoc,false,new Float32Array(multiply(vp,modelMatrix(mesh))));gl.drawArrays(gl.TRIANGLES,0,mesh.count)});
+        raf=requestAnimationFrame(draw)
+      }
+      function start(){if(running)return;running=true;last=performance.now();raf=requestAnimationFrame(draw)}
+      function stop(){running=false;if(raf)cancelAnimationFrame(raf)}
+      canvas.addEventListener("pointerdown",()=>canvas.focus());
+      parent.postMessage({stacklab:true,kind:"engine",msg:"Custom WebGL 1.0 game renderer initialized"},"*");
+      return{canvas,gl,camera,addCube,onUpdate,start,stop}
+    }
+    window.StackLab3D={createRenderer};
+  })();`;
   function runProject() {
     saveActive();
     terminal.innerHTML = `<span class="term-prompt">~/my-offline-project</span> &nbsp;main<br><span class="ok">▶ Building offline project...</span>`;
@@ -196,7 +276,7 @@ server.listen(3000);
       try { new Function(serverCode); }
       catch (e) { log(`Compile error in server.js: ${e.message}`, true); }
     }
-    const bootstrap = `<base href="http://stacklab.local/"><script>${runtime}<\/script>${serverCode === undefined ? "" : `<script>${serverCode.replace(/<\/script/gi,"<\\/script")}<\/script>`}`;
+    const bootstrap = `<base href="http://stacklab.local/"><script>${runtime}<\/script><script>${graphicsRuntime}<\/script>${serverCode === undefined ? "" : `<script>${serverCode.replace(/<\/script/gi,"<\\/script")}<\/script>`}`;
     if (output.includes("</head>")) output = output.replace("</head>", bootstrap + "</head>");
     else if (output.includes("<body")) output = output.replace(/<body\b[^>]*>/i, match => match + bootstrap);
     else output = bootstrap + output;
@@ -215,13 +295,14 @@ server.listen(3000);
     const reporter = `<script>(()=>{const send=(kind,msg)=>parent.postMessage({stacklab:true,kind,msg:String(msg)},'*');const old=console.error;console.error=(...a)=>{send('error',a.join(' '));old.apply(console,a)};addEventListener('error',e=>send('error',e.message+' ('+e.lineno+':'+e.colno+')'));addEventListener('unhandledrejection',e=>send('error',e.reason));})();<\/script>`;
     output = output.includes("</body>") ? output.replace("</body>", reporter + "</body>") : output + reporter;
     frame.srcdoc = output;
-    log(`Preview refreshed. (HTML + CSS + JavaScript + basic TypeScript${serverCode === undefined ? "" : " + virtual API server"})`, false);
+    log(`Preview refreshed. (HTML + CSS + JavaScript + basic TypeScript + WebGL 3D${serverCode === undefined ? "" : " + virtual API server"})`, false);
     document.getElementById("statusMsg").textContent = "Preview running";
   }
   window.addEventListener("message", e => {
     if (e.source !== frame.contentWindow || !e.data || !e.data.stacklab) return;
     if (e.data.kind === "error") log("Preview error: " + e.data.msg, true);
     if (e.data.kind === "server") log(e.data.msg);
+    if (e.data.kind === "engine") log(e.data.msg);
   });
   editor.addEventListener("input", () => {
     document.getElementById("lineNumbers").textContent = Array.from({length:Math.max(1,editor.value.split("\n").length)},(_,i)=>i+1).join("\n");
@@ -269,7 +350,7 @@ server.listen(3000);
     } catch (err) { alert("Could not import project: " + err.message); }
     e.target.value = "";
   });
-  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file offline editor. It runs browser-native HTML, CSS, JavaScript, basic TypeScript, and an in-preview virtual server (StackLab.createServer) for /api routes. Press Run to execute server.js. The virtual server is not Node.js and does not run npm commands: it cannot open a network port, access the device filesystem, or install packages. package.json is project metadata only. Unity projects cannot be compiled here; Unity WebGL output must be built separately. Use Export/Import to move projects as JSON."));
+  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file offline editor. It runs HTML, CSS, JavaScript, basic TypeScript, a custom WebGL 1.0 3D renderer (StackLab3D), and an in-preview virtual server (StackLab.createServer) for /api routes. The renderer supports animated colored cubes, perspective cameras, and keyboard-driven scenes; it is not full Three.js and has no model/texture loader. The virtual server is not Node.js and cannot open a network port, access the device filesystem, or install npm packages. package.json is project metadata only. Unity projects cannot be compiled here; Unity WebGL output must be built separately. Use Export/Import to move projects as JSON."));
   try {
     const saved = JSON.parse(localStorage.getItem(storeKey));
     if (saved && typeof saved === "object" && !Array.isArray(saved) && Object.entries(saved).every(([k,v]) => supported.test(k) && typeof v === "string") && Object.keys(saved).length) files = saved;
