@@ -55,7 +55,7 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:tran
     <div class="spark">✦</div>
     <p class="eyebrow">YOUR OFFLINE WORKSPACE</p>
     <h1>Hello, <span>StackLab</span></h1>
-    <p>Edit <code>index.html</code>, <code>styles.css</code>, or <code>app.ts</code>, then press Run.</p>
+    <p>Edit <code>index.html</code>, <code>styles.css</code>, <code>app.ts</code>, or <code>server.js</code>, then press Run.</p>
     <button id="hello">Try the app</button>
     <p id="message" aria-live="polite"></p>
   </main>
@@ -82,18 +82,30 @@ interface Greeting {
   text: string;
 }
 
-const greeting: Greeting = { text: "It works — HTML, CSS, and TypeScript are running together." };
+const greeting: Greeting = { text: "It works — the custom offline server answered this request." };
 
-document.querySelector<HTMLButtonElement>("#hello")?.addEventListener("click", () => {
+document.querySelector<HTMLButtonElement>("#hello")?.addEventListener("click", async () => {
+  const response = await fetch("/api/greeting");
+  const result = await response.json();
   const message = document.querySelector<HTMLElement>("#message");
-  if (message) message.textContent = greeting.text;
+  if (message) message.textContent = result.text || greeting.text;
 });
+`,
+    "server.js": `// StackLab's in-browser server: routes work inside this preview only.
+const server = StackLab.createServer();
+
+server.get("/api/greeting", () => ({
+  text: "It works — the custom offline server answered this request."
+}));
+
+server.listen(3000);
 `,
     "package.json": `{
   "name": "my-offline-project",
   "private": true,
-  "description": "A browser-native project that runs without npm or network access.",
+  "description": "A browser-native project with the StackLab virtual server.",
   "entry": "index.html",
+  "runtime": "StackLab browser runtime",
   "languages": ["html", "css", "javascript", "typescript"]
 }`
   };
@@ -178,6 +190,16 @@ document.querySelector<HTMLButtonElement>("#hello")?.addEventListener("click", (
     });
     const styleText = allCss || css;
     if (styleText) output = output.replace("</head>", `<style>${styleText.replace(/<\/style/gi,"<\\/style")}</style></head>`);
+    const runtime = `(function(){const origin="http://stacklab.local";let active=null;const routes=[];function result(body,status=200){const raw=typeof body==="string"?body:JSON.stringify(body);return{ok:status>=200&&status<300,status,statusText:status===200?"OK":status===404?"Not Found":"Error",headers:{get:()=>null},json:async()=>typeof body==="string"?JSON.parse(body):body,text:async()=>raw,clone(){return result(body,status)}}}window.StackLab={createServer(){const server={get(path,handler){routes.push({method:"GET",path,handler});return server},post(path,handler){routes.push({method:"POST",path,handler});return server},listen(port=3000,callback){active=server;parent.postMessage({stacklab:true,kind:"server",msg:"Virtual server listening in preview on port "+port+" (not a network port)"},"*");if(callback)callback();return server}};return server}};const nativeFetch=window.fetch.bind(window);window.fetch=async function(input,init={}){const target=typeof input==="string"?input:input.url;let url;try{url=new URL(target,origin)}catch{return result("Invalid virtual request URL",400)}if(url.origin!==origin||!url.pathname.startsWith("/api/"))return nativeFetch(input,init);if(!active)return result("Virtual server is not running. Add server.js and call listen().",503);const method=(init.method||"GET").toUpperCase();const route=routes.find(item=>item.path===url.pathname&&item.method===method);if(!route)return result({error:"No virtual route for "+method+" "+url.pathname},404);try{const body=init.body?JSON.parse(init.body):undefined;const value=await route.handler({method,path:url.pathname,query:Object.fromEntries(url.searchParams),body});return result(value)}catch(error){parent.postMessage({stacklab:true,kind:"error",msg:"Server route error: "+error.message},"*");return result({error:error.message},500)}}})();`;
+    const serverCode = files["server.js"];
+    if (serverCode !== undefined) {
+      try { new Function(serverCode); }
+      catch (e) { log(`Compile error in server.js: ${e.message}`, true); }
+    }
+    const bootstrap = `<base href="http://stacklab.local/"><script>${runtime}<\/script>${serverCode === undefined ? "" : `<script>${serverCode.replace(/<\/script/gi,"<\\/script")}<\/script>`}`;
+    if (output.includes("</head>")) output = output.replace("</head>", bootstrap + "</head>");
+    else if (output.includes("<body")) output = output.replace(/<body\b[^>]*>/i, match => match + bootstrap);
+    else output = bootstrap + output;
     output = output.replace(/<script\b([^>]*)src=["']([^"']+\.(?:js|mjs|ts))["']([^>]*)>\s*<\/script>/gi, (_, before, src, after) => {
       const name = decodeURIComponent(src.split(/[?#]/)[0].split("/").pop());
       const code = files[name];
@@ -193,11 +215,13 @@ document.querySelector<HTMLButtonElement>("#hello")?.addEventListener("click", (
     const reporter = `<script>(()=>{const send=(kind,msg)=>parent.postMessage({stacklab:true,kind,msg:String(msg)},'*');const old=console.error;console.error=(...a)=>{send('error',a.join(' '));old.apply(console,a)};addEventListener('error',e=>send('error',e.message+' ('+e.lineno+':'+e.colno+')'));addEventListener('unhandledrejection',e=>send('error',e.reason));})();<\/script>`;
     output = output.includes("</body>") ? output.replace("</body>", reporter + "</body>") : output + reporter;
     frame.srcdoc = output;
-    log("Preview refreshed. (HTML + CSS + JavaScript + basic TypeScript)", false);
+    log(`Preview refreshed. (HTML + CSS + JavaScript + basic TypeScript${serverCode === undefined ? "" : " + virtual API server"})`, false);
     document.getElementById("statusMsg").textContent = "Preview running";
   }
   window.addEventListener("message", e => {
-    if (e.source === frame.contentWindow && e.data && e.data.stacklab && e.data.kind === "error") log("Preview error: " + e.data.msg, true);
+    if (e.source !== frame.contentWindow || !e.data || !e.data.stacklab) return;
+    if (e.data.kind === "error") log("Preview error: " + e.data.msg, true);
+    if (e.data.kind === "server") log(e.data.msg);
   });
   editor.addEventListener("input", () => {
     document.getElementById("lineNumbers").textContent = Array.from({length:Math.max(1,editor.value.split("\n").length)},(_,i)=>i+1).join("\n");
@@ -245,7 +269,7 @@ document.querySelector<HTMLButtonElement>("#hello")?.addEventListener("click", (
     } catch (err) { alert("Could not import project: " + err.message); }
     e.target.value = "";
   });
-  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file, offline editor. It runs browser-native HTML, CSS, and JavaScript, with a small built-in TypeScript annotation stripper. It does not include Node.js, npm, external packages, or full TypeScript compilation. Use Export/Import to move a project as JSON."));
+  document.getElementById("helpBtn").addEventListener("click", () => alert("StackLab is a single-file offline editor. It runs browser-native HTML, CSS, JavaScript, basic TypeScript, and an in-preview virtual server (StackLab.createServer) for /api routes. Press Run to execute server.js. The virtual server is not Node.js and does not run npm commands: it cannot open a network port, access the device filesystem, or install packages. package.json is project metadata only. Unity projects cannot be compiled here; Unity WebGL output must be built separately. Use Export/Import to move projects as JSON."));
   try {
     const saved = JSON.parse(localStorage.getItem(storeKey));
     if (saved && typeof saved === "object" && !Array.isArray(saved) && Object.entries(saved).every(([k,v]) => supported.test(k) && typeof v === "string") && Object.keys(saved).length) files = saved;
